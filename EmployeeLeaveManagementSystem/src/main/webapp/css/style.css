@@ -1,0 +1,221 @@
+@charset "UTF-8";
+/* ===== ROOT COLORS ===== */
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --secondary: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+
+    --bg: #f5f7fb;
+    --card-bg: #ffffff;
+
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+}
+
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+}
+
+/* ===== LAYOUT ===== */
+.container {
+    display: flex;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e293b, #334155);
+    position: fixed;
+    left: -240px;
+    top: 0;
+    padding: 20px;
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5f5;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+/* ===== MAIN ===== */
+.main {
+    flex: 1;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.main.shift {
+    margin-left: 240px;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+    background: var(--card-bg);
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.topbar h3 {
+    margin: 0;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* ===== CARDS ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    position: relative;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card h3 {
+    color: var(--text-light);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 0;
+}
+
+/* Card colors */
+.card.total { border-left: 5px solid #6366f1; }
+.card.pending { border-left: 5px solid var(--warning); }
+.card.approved { border-left: 5px solid var(--secondary); }
+.card.rejected { border-left: 5px solid var(--danger); }
+
+/* ===== FORM ===== */
+.form-box {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.form-box label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form-box input,
+.form-box select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* ===== TABLE ===== */
+.table-box {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+table tr:hover {
+    background: #f9fafb;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    background: var(--primary);
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+/* ===== STATUS ===== */
+.pending { color: var(--warning); font-weight: bold; }
+.approved { color: var(--secondary); font-weight: bold; }
+.rejected { color: var(--danger); font-weight: bold; }
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
