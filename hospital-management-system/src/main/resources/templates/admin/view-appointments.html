@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>View Appointments</title>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+	<div class="layout">
+
+		<div th:replace="~{admin/fragments/sidebar :: sidebar}"></div>
+
+		<main class="main">
+
+			<nav class="topbar">
+				<div class="search-box">
+					<i class="bi bi-search"></i> <input id="searchInput" type="text"
+						placeholder="Search appointment...">
+				</div>
+
+				<div class="top-actions">
+					<a href="/admin/appointments/add" class="btn btn-light"> <i
+						class="bi bi-calendar-plus"></i> Book Appointment
+					</a>
+				</div>
+			</nav>
+
+			<section class="content">
+
+				<div class="page-head">
+					<div>
+						<h2>Appointments</h2>
+						<p>View, edit and manage all hospital appointments.</p>
+					</div>
+				</div>
+
+				<div th:if="${success}"
+					class="alert alert-success alert-dismissible fade show">
+					<i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
+				</div>
+
+				<div th:if="${danger}"
+					class="alert alert-danger alert-dismissible fade show">
+					<i class="bi bi-trash"></i> <span th:text="${danger}"></span>
+				</div>
+
+				<div class="panel">
+					<div class="table-responsive">
+
+						<table class="table custom-table align-middle">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Patient</th>
+									<th>Doctor</th>
+									<th>Department</th>
+									<th>Date</th>
+									<th>Time</th>
+									<th>Status</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+
+							<tbody>
+
+								<tr th:each="a : ${appointments}">
+									<td th:text="${a.id}"></td>
+									<td th:text="${a.patientName}"></td>
+									<td th:text="${a.doctorName}"></td>
+									<td th:text="${a.department}"></td>
+									<td th:text="${a.appointmentDate}"></td>
+									<td th:text="${a.appointmentTime}"></td>
+
+									<td><span th:if="${a.status == 'Completed'}"
+										class="badge bg-success">Completed</span> <span
+										th:if="${a.status == 'Cancelled'}" class="badge bg-danger">Cancelled</span>
+										<span
+										th:if="${a.status == 'Scheduled' or a.status == null or a.status == ''}"
+										class="badge bg-warning text-dark">Scheduled</span></td>
+
+									<td>
+										<div class="d-flex gap-2">
+											<a th:href="@{/admin/appointments/details/{id}(id=${a.id})}"
+												class="btn btn-sm btn-info text-white"> <i
+												class="bi bi-eye"></i>
+											</a> <a th:href="@{/admin/appointments/edit/{id}(id=${a.id})}"
+												class="btn btn-sm btn-warning"> <i
+												class="bi bi-pencil-square"></i>
+											</a> <a th:href="@{/admin/appointments/delete/{id}(id=${a.id})}"
+												class="btn btn-sm btn-danger"
+												onclick="return confirm('Delete this appointment?')"> <i
+												class="bi bi-trash"></i>
+											</a>
+										</div>
+									</td>
+								</tr>
+
+								<tr th:if="${#lists.isEmpty(appointments)}">
+									<td colspan="8" class="text-center text-muted">No
+										appointments found</td>
+								</tr>
+
+							</tbody>
+						</table>
+
+					</div>
+				</div>
+
+			</section>
+
+		</main>
+
+	</div>
+
+	<script th:src="@{/js/admin.js}"></script>
+
+	<script>
+document.getElementById("searchInput").addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll("tbody tr").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

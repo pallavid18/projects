@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="sidebar">
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <i class="bi bi-hospital"></i>
+        <span>HMS</span>
+    </div>
+
+    <p class="nav-label">PATIENT PANEL</p>
+
+    <a class="nav-link" href="/patient/dashboard">
+        <i class="bi bi-grid"></i>
+        Dashboard
+    </a>
+
+    <a class="nav-link" href="/patient/profile">
+        <i class="bi bi-person-circle"></i>
+        My Profile
+    </a>
+
+    <a class="nav-link" href="/patient/appointments/book">
+        <i class="bi bi-calendar-plus"></i>
+        Book Appointment
+    </a>
+
+    <a class="nav-link" href="/patient/appointments">
+        <i class="bi bi-calendar-check"></i>
+        My Appointments
+    </a>
+
+    <a class="nav-link" href="/patient/bills">
+        <i class="bi bi-receipt"></i>
+        My Bills
+    </a>
+    <a class="nav-link" href="/patient/prescriptions">
+    	<i class="bi bi-prescription2"></i>
+    	My Prescriptions
+	</a>
+
+    <a class="nav-link" href="/patient/lab-reports">
+        <i class="bi bi-file-medical"></i>
+        Lab Reports
+    </a>
+
+    <a class="nav-link" href="/logout">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+    </a>
+
+</aside>
+
+</div>
+
+</body>
+</html>

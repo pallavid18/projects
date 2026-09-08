@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Sales History</title>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+	<div class="layout">
+
+		<div th:replace="~{admin/fragments/sidebar :: sidebar}"></div>
+
+		<main class="main">
+
+			<nav class="topbar">
+				<div class="search-box">
+					<i class="bi bi-search"></i> <input id="searchInput" type="text"
+						placeholder="Search sales history...">
+				</div>
+
+				<div class="top-actions">
+					<a href="/admin/pharmacy/issue" class="btn btn-light"> <i
+						class="bi bi-capsule"></i> Issue Medicine
+					</a>
+				</div>
+			</nav>
+
+			<section class="content">
+
+				<div class="page-head">
+					<div>
+						<h2>Sales History</h2>
+						<p>Issued medicine records and billing amount.</p>
+					</div>
+				</div>
+
+				<div th:if="${success}" class="alert alert-success">
+					<i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
+				</div>
+
+				<div class="panel">
+
+					<div class="table-responsive">
+
+						<table class="table custom-table align-middle">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Patient</th>
+									<th>Doctor</th>
+									<th>Medicine</th>
+									<th>Qty</th>
+									<th>Price</th>
+									<th>Total</th>
+									<th>Date</th>
+								</tr>
+							</thead>
+
+							<tbody>
+
+								<tr th:each="s : ${sales}">
+									<td th:text="${s.id}"></td>
+									<td th:text="${s.patientName}"></td>
+									<td th:text="${s.doctorName}"></td>
+									<td th:text="${s.medicineName}"></td>
+									<td th:text="${s.quantity}"></td>
+
+									<td>₹ <span th:text="${s.price}"></span>
+									</td>
+
+									<td><strong>₹ <span th:text="${s.totalAmount}"></span></strong>
+									</td>
+
+									<td th:text="${s.issueDate}"></td>
+								</tr>
+
+								<tr th:if="${#lists.isEmpty(sales)}">
+									<td colspan="8" class="text-center text-muted">No sales
+										history found</td>
+								</tr>
+
+							</tbody>
+						</table>
+
+					</div>
+
+				</div>
+
+			</section>
+
+		</main>
+
+	</div>
+
+	<script th:src="@{/js/admin.js}"></script>
+
+	<script>
+document.getElementById("searchInput").addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll("tbody tr").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+
+setTimeout(function () {
+    document.querySelectorAll(".alert").forEach(a => a.style.display = "none");
+}, 3000);
+</script>
+
+</body>
+</html>

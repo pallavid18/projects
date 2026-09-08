@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<div th:fragment="sidebar">
+		<aside class="sidebar">
+			<div class="brand">
+				<i class="bi bi-hospital"></i> <span>HMS</span>
+			</div>
+
+			<p class="nav-label">NAVIGATION</p>
+
+			<a class="nav-link" href="/admin/dashboard"> <i
+				class="bi bi-grid"></i> Dashboard
+			</a>
+
+			<div class="menu">
+				<button type="button">
+					<span> <i class="bi bi-people"></i> Patients
+					</span> <i class="bi bi-chevron-down"></i>
+				</button>
+
+				<div class="submenu">
+					<a href="/admin/patients/add">Add Patient</a> <a
+						href="/admin/patients/view">View Patients</a> <a
+						href="/admin/patients/manage">Manage Patients</a>
+				</div>
+			</div>
+
+			<div class="menu">
+				<button type="button">
+					<span> <i class="bi bi-person-badge"></i> Doctors
+					</span> <i class="bi bi-chevron-down"></i>
+				</button>
+
+				<div class="submenu">
+					<a href="/admin/doctors/add">Add Doctor</a> 
+					<a href="/admin/doctors/view">View Doctors</a> 
+					<a href="/admin/doctors/manage">Manage Doctors</a>
+					<a href="/admin/doctor-leaves">Doctor Leave</a> 
+					<a href="/admin/specializations">Specializations</a>
+				</div>
+			</div>
+
+			<!-- 	<div class="menu">
+			<button type="button">
+			<span>
+            <i class="bi bi-calendar-check"></i> Appointments</span>
+            <i class="bi bi-chevron-down"></i>
+            </button>
+            
+            <div class="submenu">
+            <a href="/admin/appointments">All Appointments</a>
+            <a href="/admin/appointments/calendar">Calendar View</a>
+            </div>
+            </div> -->
+
+			<a class="nav-link" href="/admin/appointments"> <i
+				class="bi bi-calendar-check"></i>Appointments
+			</a>
+
+			<div class="menu">
+				<button type="button">
+					<div>
+						<i class="bi bi-capsule"></i>Pharmacy
+					</div>
+					<i class="bi bi-chevron-down"></i>
+				</button>
+				<div class="submenu">
+					<a href="/admin/pharmacy">Medicines</a> <a
+						href="/admin/pharmacy/add">Add Medicine</a> <a
+						href="/admin/pharmacy/issue">Issue Medicine</a> <a
+						href="/admin/pharmacy/low-stock">Low Stock</a> <a
+						href="/admin/pharmacy/expiry">Expiry Alert</a> <a
+						href="/admin/pharmacy/history">Sales History</a> <a
+						href="/admin/vendors">Vendors</a>
+				</div>
+			</div>
+
+			<a class="nav-link" href="/admin/lab"> <i class="bi bi-flask"></i>Laboratory
+			</a> <a class="nav-link" href="/admin/billing"> <i
+				class="bi bi-credit-card"></i>Billing
+			</a> <a class="nav-link" href="/admin/departments"> <i
+				class="bi bi-building"></i> Departments
+			</a> <a class="nav-link" href="/admin/staff"> <i
+				class="bi bi-person-gear"></i>Staff Management
+			</a> <a class="nav-link" href="/admin/reports"> <i
+				class="bi bi-bar-chart"></i>Reports
+			</a> <a class="nav-link" href="/admin/settings"> <i
+				class="bi bi-gear"></i>Settings
+			</a>
+
+		</aside>
+
+	</div>
+
+</body>
+</html>

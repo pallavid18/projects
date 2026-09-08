@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Appointment</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+	<div class="layout">
+
+		<div th:replace="~{admin/fragments/sidebar :: sidebar}"></div>
+
+		<main class="main">
+
+			<nav class="topbar">
+				<div class="search-box">
+					<i class="bi bi-search"></i> <input type="text"
+						placeholder="Search appointment...">
+				</div>
+
+				<div class="top-actions">
+					<a href="/admin/appointments" class="btn btn-light"> <i
+						class="bi bi-arrow-left"></i> Back
+					</a>
+				</div>
+			</nav>
+
+			<section class="content">
+
+				<div class="page-head">
+					<div>
+						<h2>Edit Appointment</h2>
+						<p>Update appointment schedule</p>
+					</div>
+				</div>
+
+				<div class="panel">
+
+					<form th:action="@{/admin/appointments/update}"
+						th:object="${appointment}" method="post">
+
+						<input type="hidden" th:field="*{id}">
+
+						<div class="row g-3">
+
+							<div class="col-md-6">
+								<label class="form-label">Patient</label> <select
+									class="form-control" th:field="*{patientName}" required>
+									<option value="">Select Patient</option>
+
+									<option th:each="p : ${patients}" th:value="${p.patientName}"
+										th:text="${p.patientName}"></option>
+								</select>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Doctor</label> <select
+									id="doctorSelect" class="form-control" th:field="*{doctorName}"
+									required>
+
+									<option value="">Select Doctor</option>
+
+									<option th:each="d : ${doctors}" th:value="${d.doctorName}"
+										th:text="${d.doctorName + ' - ' + d.specialization}"
+										th:attr="data-department=${d.department}"></option>
+								</select>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Department</label> <input
+									id="department" class="form-control" th:field="*{department}"
+									readonly>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Appointment Date</label> <input
+									type="date" class="form-control" th:field="*{appointmentDate}"
+									required>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Time Slot</label> <select
+									class="form-control" th:field="*{appointmentTime}" required>
+									<option value="">Select Time</option>
+									<option value="09:00 AM">09:00 AM</option>
+									<option value="10:00 AM">10:00 AM</option>
+									<option value="11:00 AM">11:00 AM</option>
+									<option value="02:00 PM">02:00 PM</option>
+									<option value="03:00 PM">03:00 PM</option>
+									<option value="04:00 PM">04:00 PM</option>
+								</select> <small id="slotMsg" class="text-muted">Select doctor
+									and date to check slots.</small>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Status</label> <select
+									class="form-control" th:field="*{status}" required>
+									<option value="Scheduled">Scheduled</option>
+									<option value="Completed">Completed</option>
+									<option value="Cancelled">Cancelled</option>
+								</select>
+							</div>
+
+							<div class="col-md-12">
+								<label class="form-label">Reason</label>
+
+								<textarea rows="4" class="form-control" th:field="*{reason}"
+									placeholder="Reason for appointment"></textarea>
+							</div>
+
+						</div>
+
+						<div class="mt-4 d-flex gap-2">
+							<button type="submit" class="primary-btn">
+								<i class="bi bi-check-circle"></i> Update Appointment
+							</button>
+
+							<a href="/admin/appointments" class="btn btn-secondary">
+								Cancel </a>
+						</div>
+
+					</form>
+
+				</div>
+
+			</section>
+
+		</main>
+
+	</div>
+
+	<script th:src="@{/js/admin.js}"></script>
+
+	<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const doctorSelect = document.getElementById("doctorSelect");
+    const departmentInput = document.getElementById("department");
+    const appointmentDate = document.querySelector('[name="appointmentDate"]');
+    const timeSlot = document.getElementById("timeSlot");
+    const slotMsg = document.getElementById("slotMsg");
+
+    function updateDepartment() {
+        const option = doctorSelect.options[doctorSelect.selectedIndex];
+        departmentInput.value = option.getAttribute("data-department") || departmentInput.value || "";
+    }
+
+    async function loadSlots() {
+        const doctor = doctorSelect.value;
+        const date = appointmentDate.value;
+        const currentSelectedTime = timeSlot.value;
+
+        [...timeSlot.options].forEach(option => {
+            option.disabled = false;
+            option.textContent = option.value || "Select Time";
+        });
+
+        if (!doctor || !date) {
+            return;
+        }
+
+        const response = await fetch(
+            "/admin/appointments/slots?doctor="
+            + encodeURIComponent(doctor)
+            + "&date="
+            + encodeURIComponent(date)
+        );
+
+        const bookedSlots = await response.json();
+
+        let disabledCount = 0;
+
+        [...timeSlot.options].forEach(option => {
+            if (option.value &&
+                bookedSlots.includes(option.value) &&
+                option.value !== currentSelectedTime) {
+
+                option.disabled = true;
+                option.textContent = option.value + " - Booked";
+                disabledCount++;
+            }
+        });
+
+        if (disabledCount > 0) {
+            slotMsg.textContent = disabledCount + " slot(s) already booked.";
+            slotMsg.className = "text-danger";
+        } else {
+            slotMsg.textContent = "All other slots are available.";
+            slotMsg.className = "text-success";
+        }
+    }
+
+    doctorSelect.addEventListener("change", function () {
+        updateDepartment();
+        loadSlots();
+    });
+
+    appointmentDate.addEventListener("change", loadSlots);
+
+    updateDepartment();
+    loadSlots();
+});
+</script>
+
+</body>
+</html>

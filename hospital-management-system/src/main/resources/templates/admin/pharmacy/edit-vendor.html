@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Edit Vendor</title>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+
+</head>
+
+<body>
+
+	<div class="layout">
+
+		<div th:replace="~{admin/fragments/sidebar :: sidebar}"></div>
+
+		<main class="main">
+
+			<nav class="topbar">
+
+				<div class="search-box">
+
+					<i class="bi bi-search"></i> <input placeholder="Edit Vendor">
+
+				</div>
+
+				<div class="top-actions">
+
+					<a href="/admin/vendors" class="btn btn-light"> <i
+						class="bi bi-arrow-left"></i> Back
+
+					</a>
+
+				</div>
+
+			</nav>
+
+			<section class="content">
+
+				<div class="page-head">
+
+					<div>
+
+						<h2>Edit Vendor</h2>
+
+						<p>Update supplier details</p>
+
+					</div>
+
+				</div>
+
+				<div class="panel">
+
+					<form th:action="@{/admin/vendors/update}" th:object="${vendor}"
+						method="post" enctype="multipart/form-data">
+
+						<input type="hidden" th:field="*{id}">
+
+						<div class="row g-3">
+
+							<div class="col-md-12 text-center">
+
+								<img th:if="${vendor.profileImage}"
+									th:src="${vendor.profileImage}"
+									style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 15px;">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>Vendor Name</label> <input class="form-control"
+									th:field="*{vendorName}">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>Change Photo</label> <input type="file" name="imageFile"
+									class="form-control">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>Email</label> <input class="form-control"
+									th:field="*{email}">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>Phone</label> <input class="form-control"
+									th:field="*{phone}">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>City</label> <input class="form-control"
+									th:field="*{city}">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>License</label> <input class="form-control"
+									th:field="*{licenseNumber}">
+
+							</div>
+
+							<div class="col-md-12">
+
+								<label>Address</label>
+
+								<textarea rows="3" class="form-control" th:field="*{address}">
+</textarea>
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>Latitude</label> <input class="form-control"
+									th:field="*{latitude}">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>Longitude</label> <input class="form-control"
+									th:field="*{longitude}">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>Rating</label> <input type="number" step=".1"
+									class="form-control" th:field="*{rating}">
+
+							</div>
+
+							<div class="col-md-6">
+
+								<label>Status</label> <select class="form-control"
+									th:field="*{status}">
+
+									<option value="Active">Active</option>
+
+									<option value="Inactive">Inactive</option>
+
+								</select>
+
+							</div>
+
+						</div>
+
+						<div class="mt-4 d-flex gap-2">
+
+							<button class="primary-btn">
+
+								<i class="bi bi-check-circle"></i> Update Vendor
+
+							</button>
+
+							<a href="/admin/vendors" class="btn btn-secondary"> Cancel </a>
+
+						</div>
+
+					</form>
+
+				</div>
+
+			</section>
+
+		</main>
+
+	</div>
+
+	<script th:src="@{/js/admin.js}"></script>
+
+</body>
+
+</html>

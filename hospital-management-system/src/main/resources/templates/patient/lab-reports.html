@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Lab Reports</title>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+	<div class="layout">
+
+		<div th:replace="~{patient/fragments/sidebar :: sidebar}"></div>
+
+		<main class="main">
+
+			<nav class="topbar">
+				<div class="search-box">
+					<i class="bi bi-search"></i> <input id="reportSearch"
+						placeholder="Search lab reports...">
+				</div>
+
+				<div class="top-actions">
+					<button class="icon-btn" onclick="toggleDark()">
+						<i class="bi bi-moon"></i>
+					</button>
+
+					<a href="/patient/dashboard" class="btn btn-light"> <i
+						class="bi bi-arrow-left"></i> Back
+					</a>
+				</div>
+			</nav>
+
+			<section class="content">
+
+				<div class="page-head">
+					<div>
+						<h2>Lab Reports</h2>
+						<p>View your laboratory test reports and status.</p>
+					</div>
+				</div>
+
+				<div class="panel">
+
+					<div class="table-responsive">
+
+						<table class="custom-table">
+							<thead>
+								<tr>
+									<th>Test Name</th>
+									<th>Doctor</th>
+									<th>Date</th>
+									<th>Status</th>
+									<th>Report</th>
+								</tr>
+							</thead>
+
+							<tbody>
+
+								<tr class="report-row" th:each="r : ${reports}">
+									<td th:text="${r.testName}"></td>
+									<td th:text="${r.doctorName}"></td>
+									<td th:text="${r.date}"></td>
+
+									<td><span th:if="${r.status == 'Completed'}"
+										class="badge bg-success">Completed</span> <span
+										th:if="${r.status == 'Pending'}"
+										class="badge bg-warning text-dark">Pending</span></td>
+
+									<td><a th:if="${r.reportUrl != null}"
+										th:href="${r.reportUrl}"
+										class="primary-btn text-decoration-none" target="_blank">
+											<i class="bi bi-download"></i> Download
+									</a> <span th:if="${r.reportUrl == null}" class="text-muted">
+											Not uploaded </span></td>
+								</tr>
+
+								<tr th:if="${#lists.isEmpty(reports)}">
+									<td colspan="5" class="text-center text-muted p-5">No Lab
+										Reports Available</td>
+								</tr>
+
+							</tbody>
+						</table>
+
+					</div>
+
+				</div>
+
+			</section>
+
+		</main>
+
+	</div>
+
+	<script th:src="@{/js/admin.js}"></script>
+
+	<script>
+document.getElementById("reportSearch").addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll(".report-row").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

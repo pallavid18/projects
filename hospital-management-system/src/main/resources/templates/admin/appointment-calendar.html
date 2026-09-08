@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Appointments</title>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+	<div class="layout">
+
+		<div th:replace="~{admin/fragments/sidebar :: sidebar}"></div>
+
+		<main class="main">
+
+			<nav class="topbar">
+				<div class="search-box">
+					<i class="bi bi-search"></i> <input id="searchInput" type="text"
+						placeholder="Search appointments...">
+				</div>
+				<div class="top-actions">
+				<a href="/admin/dashboard" class="btn btn-light"> <i
+						class="bi bi-arrow-left"></i> Back
+					</a>
+				</div>
+			</nav>
+
+			<section class="content">
+
+				<div class="page-head">
+					<div>
+						<h2>Appointments</h2>
+						<p>Monitor and manage hospital appointments.</p>
+					</div>
+				</div>
+
+				<div class="cards-grid" style="justify-content: start;">
+
+					<div class="dash-card lab-card">
+						<div class="card-icon">
+							<i class="bi bi-calendar-check"></i>
+						</div>
+						<h2 th:text="${totalAppointments}">0</h2>
+						<p>Total</p>
+					</div>
+
+					<div class="dash-card lab-card">
+						<div class="card-icon">
+							<i class="bi bi-clock"></i>
+						</div>
+						<h2 th:text="${scheduledCount}">0</h2>
+						<p>Scheduled</p>
+					</div>
+
+					<div class="dash-card lab-card">
+						<div class="card-icon">
+							<i class="bi bi-check-circle"></i>
+						</div>
+						<h2 th:text="${completedCount}">0</h2>
+						<p>Completed</p>
+					</div>
+
+					<div class="dash-card lab-card">
+						<div class="card-icon">
+							<i class="bi bi-x-circle"></i>
+						</div>
+						<h2 th:text="${cancelledCount}">0</h2>
+						<p>Cancelled</p>
+					</div>
+
+				</div>
+
+				<div class="panel mt-4">
+
+					<div class="row g-4" id="appointmentCards">
+
+						<div class="col-md-4 appointment-card"
+							th:each="a : ${appointments}">
+
+							<div class="dash-card" style="min-height: 300px;">
+
+								<div
+									class="d-flex justify-content-between align-items-start mb-3">
+									<div>
+										<p>Appointment Date</p>
+										<h3 th:text="${a.appointmentDate}">Date</h3>
+									</div>
+
+									<span th:if="${a.status == 'Completed'}"
+										class="badge bg-success">Completed</span> <span
+										th:if="${a.status == 'Cancelled'}" class="badge bg-danger">Cancelled</span>
+									<span
+										th:if="${a.status == 'Scheduled' or a.status == null or a.status == ''}"
+										class="badge bg-warning text-dark">Scheduled</span>
+								</div>
+
+								<hr>
+
+								<p>
+									<i class="bi bi-clock text-primary"></i> <b
+										th:text="${a.appointmentTime}">Time</b>
+								</p>
+
+								<p>
+									<i class="bi bi-person text-primary"></i> Patient: <b
+										th:text="${a.patientName}">Patient</b>
+								</p>
+
+								<p>
+									<i class="bi bi-person-badge text-primary"></i> Doctor: <b
+										th:text="${a.doctorName}">Doctor</b>
+								</p>
+
+								<p>
+									<i class="bi bi-building text-primary"></i> <span
+										th:text="${a.department}">Department</span>
+								</p>
+
+								<div class="mt-3 d-flex gap-2">
+									<a th:href="@{/admin/appointments/details/{id}(id=${a.id})}"
+										class="primary-btn text-decoration-none"> View </a> <a
+										th:href="@{/admin/appointments/edit/{id}(id=${a.id})}"
+										class="btn btn-light"> Edit </a> <a
+										th:href="@{/admin/appointments/delete/{id}(id=${a.id})}"
+										class="btn btn-danger"
+										onclick="return confirm('Delete this appointment?')">
+										Delete </a>
+								</div>
+
+							</div>
+
+						</div>
+
+					</div>
+
+					<div th:if="${#lists.isEmpty(appointments)}"
+						class="text-center text-muted">No appointments found</div>
+
+				</div>
+
+			</section>
+
+		</main>
+
+	</div>
+
+	<script th:src="@{/js/admin.js}"></script>
+
+	<script>
+document.getElementById("searchInput").addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll(".appointment-card").forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Manage Doctors</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+	<div class="layout">
+		<div th:replace="~{admin/fragments/sidebar :: sidebar}"></div>
+		<main class="main">
+			<nav class="topbar">
+				<div class="search-box">
+					<i class="bi bi-search"></i> <input id="doctorSearch" type="text"
+						placeholder="Search doctor...">
+				</div>
+
+				<div class="top-actions">
+					<a href="/admin/doctors/add" class="btn btn-light"> <i
+						class="bi bi-plus-circle"></i> Add Doctor
+					</a>
+				</div>
+			</nav>
+
+			<section class="content">
+				<div th:if="${success}" class="alert alert-success">
+					<i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
+				</div>
+
+				<div th:if="${danger}" class="alert alert-danger">
+					<i class="bi bi-trash"></i> <span th:text="${danger}"></span>
+				</div>
+
+				<div class="page-head">
+					<div>
+						<h2>Manage Doctors</h2>
+						<p>Edit, update availability, set leave and manage doctor
+							records.</p>
+					</div>
+				</div>
+
+				<div class="panel">
+
+
+					<div class="table-responsive">
+						<table class="table custom-table align-middle">
+
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Name</th>
+									<th>Email</th>
+									<th>Phone</th>
+									<th>Specialization</th>
+									<th>Department</th>
+									<th>Status</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+
+							<tbody>
+
+								<tr class="paginate-row" th:each="doctor:${doctors}">
+
+									<td th:text="${doctor.id}"></td>
+
+									<td th:text="${doctor.doctorName}"></td>
+
+									<td th:text="${doctor.email}"></td>
+
+									<td th:text="${doctor.phone}"></td>
+
+									<td th:text="${doctor.specialization}"></td>
+
+									<td th:text="${doctor.department}"></td>
+
+
+									<!-- STATUS -->
+
+									<td><span
+										th:classappend="${doctor.available}
+?'bg-success':'bg-danger'"
+										class="badge"> <span
+											th:text="${doctor.available}
+?'Available'
+:'Unavailable'">
+										</span>
+
+									</span>
+
+										<div th:if="${doctor.leaveFrom!=null}" class="mt-2">
+
+											<small class="text-muted"> Leave: <span
+												th:text="${doctor.leaveFrom}"></span> — <span
+												th:text="${doctor.leaveTo}"></span>
+
+											</small>
+
+										</div></td>
+
+
+									<!-- ACTION -->
+
+									<td>
+
+										<div class="dropdown">
+
+											<button class="btn btn-light btn-sm dropdown-toggle"
+												data-bs-toggle="dropdown">Actions</button>
+
+											<ul class="dropdown-menu dropdown-menu-end">
+
+
+												<li><a class="dropdown-item"
+													th:href="@{/admin/doctors/profile/{id}(id=${doctor.id})}">
+
+														<i class="bi bi-eye text-info"></i> View Profile
+
+												</a></li>
+
+
+												<li><a class="dropdown-item"
+													th:href="@{/admin/doctors/edit/{id}(id=${doctor.id})}">
+
+														<i class="bi bi-pencil text-warning"></i> Edit Doctor
+
+												</a></li>
+
+
+												<li><a class="dropdown-item"
+													th:href="@{/admin/doctors/leave/{id}(id=${doctor.id})}">
+
+														<i class="bi bi-calendar-x text-danger"></i> Set Leave
+
+												</a></li>
+
+
+												<li><a class="dropdown-item"
+													th:href="@{/admin/doctors/toggle/{id}(id=${doctor.id})}">
+
+														<i class="bi bi-power text-success"></i> <span
+														th:text="${doctor.available}
+?
+'Mark Unavailable'
+:
+'Mark Available'">
+
+													</span>
+
+												</a></li>
+
+
+												<li><hr></li>
+
+
+												<li><a class="dropdown-item text-danger"
+													th:href="@{/admin/doctors/delete/{id}(id=${doctor.id})}"
+													onclick="return confirm('Delete doctor?')"> <i
+														class="bi bi-trash"></i> Delete
+
+												</a></li>
+
+
+											</ul>
+
+										</div>
+
+									</td>
+
+								</tr>
+
+
+								<tr th:if="${#lists.isEmpty(doctors)}">
+
+									<td colspan="8" class="text-center">No doctors found</td>
+
+								</tr>
+
+							</tbody>
+
+						</table>
+
+					</div>
+
+					<div class="d-flex justify-content-between align-items-center mt-3">
+
+						<small id="pageInfo" class="text-muted"> </small>
+
+						<div>
+
+							<button id="prevBtn" class="btn btn-light btn-sm">
+
+								<i class="bi bi-chevron-left"></i>
+
+							</button>
+
+							<button id="nextBtn" class="btn btn-light btn-sm">
+
+								<i class="bi bi-chevron-right"></i>
+
+							</button>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</section>
+
+		</main>
+
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	<script th:src="@{/js/admin.js}"></script>
+
+	<script>
+	document
+	.getElementById(
+	"doctorSearch"
+	)
+
+	.addEventListener(
+	"keyup",
+
+	function(){
+
+	let value=
+	this.value
+	.toLowerCase();
+
+	document
+	.querySelectorAll(
+	".paginate-row"
+	)
+
+	.forEach(
+
+	row=>{
+
+	row.style.display=
+
+	row.innerText
+	.toLowerCase()
+	.includes(value)
+
+	?
+
+	""
+
+	:
+
+	"none";
+
+	}
+
+	);
+
+	});
+	
+	setTimeout(function () {
+    document.querySelectorAll(".alert").forEach(function (alert) {
+        alert.style.display = "none";});}, 1000);
+</script>
+
+	<script>
+let currentPage = 1;
+const rowsPerPage = 5;
+
+const allRows = Array.from(document.querySelectorAll(".paginate-row"));
+const pageInfo = document.getElementById("pageInfo");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+function renderPagination() {
+
+    let searchInput =
+        document.querySelector("#searchInput") ||
+        document.querySelector("#doctorSearch") ||
+        document.querySelector("#patientSearch") ||
+        document.querySelector("#departmentSearch") ||
+        document.querySelector("#staffSearch") ||
+        document.querySelector("#billSearch") ||
+        document.querySelector("#medicineSearch");
+
+    let searchValue = searchInput ? searchInput.value.toLowerCase() : "";
+
+    let filteredRows = allRows.filter(row =>
+        row.innerText.toLowerCase().includes(searchValue)
+    );
+
+    let totalPages = Math.ceil(filteredRows.length / rowsPerPage) || 1;
+
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    allRows.forEach(row => row.style.display = "none");
+
+    let start = (currentPage - 1) * rowsPerPage;
+    let end = start + rowsPerPage;
+
+    filteredRows.slice(start, end).forEach(row => {
+        row.style.display = "";
+    });
+
+    pageInfo.innerText =
+        "Page " + currentPage + " of " + totalPages +
+        " | Total " + filteredRows.length + " records";
+
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = currentPage === totalPages;
+}
+
+if (prevBtn) {
+    prevBtn.addEventListener("click", function () {
+        if (currentPage > 1) {
+            currentPage--;
+            renderPagination();
+        }
+    });
+}
+
+if (nextBtn) {
+    nextBtn.addEventListener("click", function () {
+        currentPage++;
+        renderPagination();
+    });
+}
+
+document.querySelectorAll("input").forEach(input => {
+    input.addEventListener("keyup", function () {
+        currentPage = 1;
+        renderPagination();
+    });
+});
+
+renderPagination();
+</script>
+
+</body>
+</html>
